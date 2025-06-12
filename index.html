@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jean Damien NOMENJANAHARY | Développeur Full Stack</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+        }
+        
+        .skill-bar {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            animation: skillLoad 2s ease-in-out;
+        }
+        
+        @keyframes skillLoad {
+            0% { width: 0%; }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .typing-animation {
+            border-right: 2px solid #3b82f6;
+            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #3b82f6 }
+        }
+        
+        .project-overlay {
+            background: linear-gradient(45deg, rgba(59, 130, 246, 0.9), rgba(139, 92, 246, 0.9));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .timeline-item {
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: #3b82f6;
+            border-radius: 50%;
+            border: 4px solid #1a1a2e;
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transform-origin: left;
+            transform: scaleX(0);
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-gray-900 bg-opacity-95 backdrop-blur-sm z-50 border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold">
+                    <span class="text-blue-400">D</span>amien<span class="text-purple-400">.</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-blue-400 transition-colors duration-300">Accueil</a>
+                    <a href="#about" class="hover:text-blue-400 transition-colors duration-300">À propos</a>
+                    <a href="#skills" class="hover:text-blue-400 transition-colors duration-300">Compétences</a>
+                    <a href="#projects" class="hover:text-blue-400 transition-colors duration-300">Projets</a>
+                    <a href="#experience" class="hover:text-blue-400 transition-colors duration-300">Expérience</a>
+                    <a href="#contact" class="hover:text-blue-400 transition-colors duration-300">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="text-white focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-gray-800 border-t border-gray-700">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#home" class="block hover:text-blue-400 transition-colors duration-300">Accueil</a>
+                <a href="#about" class="block hover:text-blue-400 transition-colors duration-300">À propos</a>
+                <a href="#skills" class="block hover:text-blue-400 transition-colors duration-300">Compétences</a>
+                <a href="#projects" class="block hover:text-blue-400 transition-colors duration-300">Projets</a>
+                <a href="#experience" class="block hover:text-blue-400 transition-colors duration-300">Expérience</a>
+                <a href="#contact" class="block hover:text-blue-400 transition-colors duration-300">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen gradient-bg flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500 rounded-full filter blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500 rounded-full filter blur-3xl"></div>
+        </div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="fade-in">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                    Jean Damien <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">NOMENJANAHARY</span>
+                </h1>
+                <div class="text-2xl md:text-3xl mb-8 h-12">
+                    <span id="typingText" class="typing-animation overflow-hidden whitespace-nowrap inline-block"></span>
+                </div>
+                <p class="text-xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+                    Développeur Full Stack passionné par l'innovation technologique, spécialisé dans la création d'applications web performantes et l'optimisation d'expériences utilisateur exceptionnelles.
+                </p>
+                <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                    <a href="#projects" class="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 px-8 py-4 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 neon-glow">
+                        <i class="fas fa-rocket mr-2"></i>Découvrir mes projets
+                    </a>
+                    <a href="#contact" class="border-2 border-blue-400 hover:bg-blue-400 hover:text-gray-900 px-8 py-4 rounded-full font-semibold transition-all duration-300">
+                        <i class="fas fa-envelope mr-2"></i>Me contacter
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-blue-400"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    À <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Propos</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="w-80 h-80 mx-auto bg-gradient-to-br from-blue-400 to-purple-600 rounded-full p-1">
+                        <div class="w-full h-full bg-gray-800 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user-tie text-8xl text-blue-400"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <h3 class="text-3xl font-bold mb-6 text-blue-400">Développeur Full Stack Expérimenté</h3>
+                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                        Basé à <strong class="text-white">Antananarivo</strong>, je suis un développeur web passionné avec une solide expérience dans la conception, la refonte et la maintenance d'applications web complexes. Mon expertise couvre l'ensemble du stack technologique moderne.
+                    </p>
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                        Je me spécialise dans l'optimisation des performances, l'intégration de solutions techniques innovantes et la gestion de projets web de grande envergure. Mon approche combine créativité technique et rigueur méthodologique pour livrer des solutions robustes et efficaces.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-gray-700 p-4 rounded-lg">
+                            <i class="fas fa-code text-2xl text-blue-400 mb-2"></i>
+                            <h4 class="font-bold text-white">5+ Années</h4>
+                            <p class="text-gray-300">d'expérience</p>
+                        </div>
+                        <div class="bg-gray-700 p-4 rounded-lg">
+                            <i class="fas fa-project-diagram text-2xl text-purple-400 mb-2"></i>
+                            <h4 class="font-bold text-white">50+ Projets</h4>
+                            <p class="text-gray-300">réalisés</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-xl font-bold mb-4 text-white">Langues</h4>
+                        <div class="flex space-x-4">
+                            <span class="bg-blue-500 px-4 py-2 rounded-full">Français</span>
+                            <span class="bg-purple-500 px-4 py-2 rounded-full">Malagasy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    Mes <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Compétences</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Programming Languages -->
+                <div class="fade-in bg-gray-800 p-8 rounded-xl card-hover">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-code text-4xl text-blue-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white">Langages</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white">JavaScript</span>
+                                <span class="text-blue-400">95%</span>
+                            </div>
+                            <div class="bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white">PHP</span>
+                                <span class="text-blue-400">90%</span>
+                            </div>
+                            <div class="bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white">Python</span>
+                                <span class="text-blue-400">85%</span>
+                            </div>
+                            <div class="bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white">Java</span>
+                                <span class="text-blue-400">80%</span>
+                            </div>
+                            <div class="bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frontend -->
+                <div class="fade-in bg-gray-800 p-8 rounded-xl card-hover">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-palette text-4xl text-purple-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white">Frontend</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white">React</span>
+                                <span class="text-purple-400">90%</span>
+                            </div>
+                            <div class="bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white">Vue.js</span>
+                                <span class="text-purple-400">88%</span>
+                            </div>
+                            <div class="bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white">HTML/CSS</span>
+                                <span class="text-purple-400">95%</span>
+                            </div>
+                            <div class="bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white">Bootstrap</span>
+                                <span class="text-purple-400">92%</span>
+                            </div>
+                            <div class="bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend & Database -->
+                <div class="fade-in bg-gray-800 p-8 rounded-xl card-hover">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-server text-4xl text-green-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white">Backend</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white">Node.js</span>
+                                <span class="text-green-400">90%</span>
+                            </div>
+                            <div class="bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white">Laravel</span>
+                                <span class="text-green-400">88%</span>
+                            </div>
+                            <div class="bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white">Symfony</span>
+                                <span class="text-green-400">85%</span>
+                            </div>
+                            <div class="bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-white">MongoDB</span>
+                                <span class="text-green-400">82%</span>
+                            </div>
+                            <div class="bg-gray-700 rounded-full h-3">
+                                <div class="skill-bar h-3 rounded-full" style="width: 82%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    Mes <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Projets</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1: E-commerce Platform -->
+                <div class="fade-in project-card relative bg-gray-900 rounded-xl overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-shopping-cart text-6xl text-white"></i>
+                    </div>
+                    <div class="project-overlay absolute inset-0 flex items-center justify-center">
+                        <div class="text-center text-white p-6">
+                            <h4 class="text-xl font-bold mb-2">Plateforme E-commerce</h4>
+                            <p class="mb-4">Solution complète avec gestion des stocks et paiements</p>
+                            <div class="flex justify-center space-x-2">
+                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Magento</span>
+                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">React</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">Plateforme E-commerce Avancée</h3>
+                        <p class="text-gray-300 mb-4">
+                            Développement d'une solution e-commerce robuste avec migration multi-sites, intégration de méthodes de paiement sécurisées et optimisation des performances. Architecture headless avec GraphQL pour une expérience utilisateur exceptionnelle.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">Magento</span>
+                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm">PrestaShop</span>
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">GraphQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: SaaS Management Platform -->
+                <div class="fade-in project-card relative bg-gray-900 rounded-xl overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-blue-600 flex items-center justify-center">
+                        <i class="fas fa-project-diagram text-6xl text-white"></i>
+                    </div>
+                    <div class="project-overlay absolute inset-0 flex items-center justify-center">
+                        <div class="text-center text-white p-6">
+                            <h4 class="text-xl font-bold mb-2">Plateforme SaaS</h4>
+                            <p class="mb-4">Gestion de projets HSE avec architecture modulaire</p>
+                            <div class="flex justify-center space-x-2">
+                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Laravel</span>
+                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Vue.js</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">Plateforme SaaS de Gestion</h3>
+                        <p class="text-gray-300 mb-4">
+                            Conception et développement d'une plateforme SaaS complète pour la gestion de projets HSE. Architecture scalable avec interfaces utilisateur modernes, système de notifications en temps réel et tableau de bord analytique avancé.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">Laravel</span>
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">Vue.js</span>
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Staff Management Platform -->
+                <div class="fade-in project-card relative bg-gray-900 rounded-xl overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                        <i class="fas fa-users text-6xl text-white"></i>
+                    </div>
+                    <div class="project-overlay absolute inset-0 flex items-center justify-center">
+                        <div class="text-center text-white p-6">
+                            <h4 class="text-xl font-bold mb-2">Plateforme RH</h4>
+                            <p class="mb-4">Gestion complète des ressources humaines</p>
+                            <div class="flex justify-center space-x-2">
+                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Node.js</span>
+                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">React</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">Plateforme de Gestion RH</h3>
+                        <p class="text-gray-300 mb-4">
+                            Application web complète pour la gestion du personnel événementiel incluant recrutement, planification des horaires, facturation automatisée et communication temps réel via WebSocket. Interface intuitive pour optimiser la gestion des équipes.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">Node.js</span>
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">React</span>
+                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm">WebSocket</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Medical Appointment System -->
+                <div class="fade-in project-card relative bg-gray-900 rounded-xl overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center">
+                        <i class="fas fa-calendar-medical text-6xl text-white"></i>
+                    </div>
+                    <div class="project-overlay absolute inset-0 flex items-center justify-center">
+                        <div class="text-center text-white p-6">
+                            <h4 class="text-xl font-bold mb-2">Système Médical</h4>
+                            <p class="mb-4">Gestion de rendez-vous avec notifications</p>
+                            <div class="flex justify-center space-x-2">
+                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Symfony</span>
+                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Vue.js</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">Système de Rendez-vous Médical</h3>
+                        <p class="text-gray-300 mb-4">
+                            Application dédiée à la gestion des rendez-vous pour orthophonistes avec système de planification avancé, notifications push en temps réel, et interface patient/praticien. Intégration d'un calendrier interactif avec gestion des disponibilités.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">Symfony</span>
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">Vue.js</span>
+                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm">Quasar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: Vehicle Rental System -->
+                <div class="fade-in project-card relative bg-gray-900 rounded-xl overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                        <i class="fas fa-car text-6xl text-white"></i>
+                    </div>
+                    <div class="project-overlay absolute inset-0 flex items-center justify-center">
+                        <div class="text-center text-white p-6">
+                            <h4 class="text-xl font-bold mb-2">Location de Véhicules</h4>
+                            <p class="mb-4">Système de gestion locative complet</p>
+                            <div class="flex justify-center space-x-2">
+                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Symfony</span>
+                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">React</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">Système de Location de Véhicules</h3>
+                        <p class="text-gray-300 mb-4">
+                            Plateforme complète de gestion locative avec réservation en ligne, suivi des véhicules, gestion des contrats et facturation automatisée. Interface administrateur avancée avec analytics et reporting détaillé des performances.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">Symfony</span>
+                            <span class="bg-cyan-500 text-white px-3 py-1 rounded-full text-sm">React</span>
+                            <span class="bg-gray-500 text-white px-3 py-1 rounded-full text-sm">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: Content Management Platform -->
+                <div class="fade-in project-card relative bg-gray-900 rounded-xl overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-video text-6xl text-white"></i>
+                    </div>
+                    <div class="project-overlay absolute inset-0 flex items-center justify-center">
+                        <div class="text-center text-white p-6">
+                            <h4 class="text-xl font-bold mb-2">Plateforme Audiovisuelle</h4>
+                            <p class="mb-4">Encodage et livraison de contenu sur mesure</p>
+                            <div class="flex justify-center space-x-2">
+                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Symfony</span>
+                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Twig</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">Plateforme Technologique Audiovisuelle</h3>
+                        <p class="text-gray-300 mb-4">
+                            Développement d'une plateforme sur mesure pour l'encodage, la vérification et la livraison de contenu audiovisuel. Architecture flexible s'adaptant rapidement aux spécifications techniques avec pipeline de traitement automatisé.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">Symfony</span>
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">Twig</span>
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">Jenkins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    Mon <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Parcours</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-400 to-purple-600"></div>
+                    
+                    <!-- Experience 1 -->
+                    <div class="fade-in timeline-item pl-12 pb-12">
+                        <div class="bg-gray-800 p-8 rounded-xl card-hover">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <h3 class="text-2xl font-bold text-white">Consultant Développeur Web</h3>
+                                <span class="text-blue-400 font-semibold">2024</span>
+                            </div>
+                            <p class="text-gray-300 mb-4 leading-relaxed">
+                                Mission de conseil et développement pour diverses entreprises internationales. Spécialisation dans la refonte et maintenance de sites WordPress haute performance, optimisation SEO avancée et intégration de solutions techniques innovantes.
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <h4 class="font-bold text-blue-400 mb-2">Réalisations clés :</h4>
+                                    <ul class="text-gray-300 space-y-1">
+                                        <li>• Optimisation performances (+60% vitesse)</li>
+                                        <li>• Refonte designs responsives</li>
+                                        <li>• Sécurisation et maintenance</li>
+                                        <li>• Amélioration SEO et UX</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-purple-400 mb-2">Technologies :</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-blue-500 px-3 py-1 rounded-full text-sm">WordPress</span>
+                                        <span class="bg-purple-500 px-3 py-1 rounded-full text-sm">PHP</span>
+                                        <span class="bg-green-500 px-3 py-1 rounded-full text-sm">MySQL</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience 2 -->
+                    <div class="fade-in timeline-item pl-12 pb-12">
+                        <div class="bg-gray-800 p-8 rounded-xl card-hover">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <h3 class="text-2xl font-bold text-white">Développeur Full Stack Senior</h3>
+                                <span class="text-blue-400 font-semibold">2021 - 2024</span>
+                            </div>
+                            <p class="text-gray-300 mb-4 leading-relaxed">
+                                Développement d'applications web complexes et de plateformes e-commerce haute performance. Leadership technique sur des projets multi-clients avec architecture moderne et méthodologies agiles.
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <h4 class="font-bold text-blue-400 mb-2">Projets majeurs :</h4>
+                                    <ul class="text-gray-300 space-y-1">
+                                        <li>• Migration 21+ sites e-commerce</li>
+                                        <li>• Développement SaaS modulaire</li>
+                                        <li>• Architecture headless avec GraphQL</li>
+                                        <li>• Support client et debugging avancé</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-purple-400 mb-2">Stack technique :</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-red-500 px-3 py-1 rounded-full text-sm">Laravel</span>
+                                        <span class="bg-blue-500 px-3 py-1 rounded-full text-sm">Symfony</span>
+                                        <span class="bg-green-500 px-3 py-1 rounded-full text-sm">Vue.js</span>
+                                        <span class="bg-purple-500 px-3 py-1 rounded-full text-sm">React</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience 3 -->
+                    <div class="fade-in timeline-item pl-12">
+                        <div class="bg-gray-800 p-8 rounded-xl card-hover">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <h3 class="text-2xl font-bold text-white">Développeur Full Stack</h3>
+                                <span class="text-blue-400 font-semibold">2019 - 2021</span>
+                            </div>
+                            <p class="text-gray-300 mb-4 leading-relaxed">
+                                Création d'applications web innovantes avec focus sur l'expérience utilisateur et les performances. Développement de solutions sur mesure pour divers secteurs d'activité avec technologies de pointe.
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <h4 class="font-bold text-blue-400 mb-2">Innovations :</h4>
+                                    <ul class="text-gray-300 space-y-1">
+                                        <li>• Plateforme RH avec WebSocket</li>
+                                        <li>• Système médical temps réel</li>
+                                        <li>• Architecture micro-services</li>
+                                        <li>• Notifications push avancées</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-purple-400 mb-2">Expertise :</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-green-500 px-3 py-1 rounded-full text-sm">Node.js</span>
+                                        <span class="bg-blue-500 px-3 py-1 rounded-full text-sm">MongoDB</span>
+                                        <span class="bg-red-500 px-3 py-1 rounded-full text-sm">Express.js</span>
+                                        <span class="bg-purple-500 px-3 py-1 rounded-full text-sm">WebSocket</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    Me <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Contacter</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto rounded-full"></div>
+                <p class="text-xl text-gray-300 mt-6 max-w-2xl mx-auto">
+                    Prêt à collaborer sur votre prochain projet ? Discutons de vos besoins et créons quelque chose d'exceptionnel ensemble.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Contact Info -->
+                <div class="fade-in">
+                    <h3 class="text-3xl font-bold mb-8 text-white">Restons en contact</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4 p-6 bg-gray-900 rounded-xl card-hover">
+                            <div class="bg-blue-500 p-4 rounded-full">
+                                <i class="fas fa-phone text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Téléphone</h4>
+                                <p class="text-gray-300">+261374130026</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 p-6 bg-gray-900 rounded-xl card-hover">
+                            <div class="bg-purple-500 p-4 rounded-full">
+                                <i class="fas fa-envelope text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Email</h4>
+                                <p class="text-gray-300">damienjean18@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 p-6 bg-gray-900 rounded-xl card-hover">
+                            <div class="bg-green-500 p-4 rounded-full">
+                                <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Localisation</h4>
+                                <p class="text-gray-300">Antananarivo, Madagascar</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 p-6 bg-gray-900 rounded-xl card-hover">
+                            <div class="bg-blue-600 p-4 rounded-full">
+                                <i class="fab fa-linkedin text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">LinkedIn</h4>
+                                <a href="https://www.linkedin.com/in/damien-nomenjanahary-13a996168/" class="text-blue-400 hover:text-blue-300 transition-colors">
+                                    damien-nomenjanahary
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-6 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl">
+                        <h4 class="font-bold text-white mb-2">Disponibilité</h4>
+                        <p class="text-white">Ouvert aux nouvelles opportunités et projets freelance</p>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="fade-in">
+                    <form class="bg-gray-900 p-8 rounded-xl">
+                        <h3 class="text-2xl font-bold mb-6 text-white">Envoyez-moi un message</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-300 mb-2">Nom</label>
+                                <input type="text" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-blue-400 focus:outline-none transition-colors" placeholder="Votre nom">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 mb-2">Email</label>
+                                <input type="email" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-blue-400 focus:outline-none transition-colors" placeholder="votre@email.com">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-300 mb-2">Sujet</label>
+                            <input type="text" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-blue-400 focus:outline-none transition-colors" placeholder="Sujet de votre message">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-300 mb-2">Message</label>
+                            <textarea rows="6" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-blue-400 focus:outline-none transition-colors resize-none" placeholder="Décrivez votre projet ou vos besoins..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 neon-glow">
+                            <i class="fas fa-paper-plane mr-2"></i>Envoyer le message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="text-3xl font-bold mb-4">
+                    <span class="text-blue-400">D</span>amien<span class="text-purple-400">.</span>
+                </div>
+                <p class="text-gray-400 mb-6">Développeur Full Stack | Créateur de solutions web innovantes</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="https://www.linkedin.com/in/damien-nomenjanahary-13a996168/" class="text-gray-400 hover:text-blue-400 transition-colors text-2xl">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:damienjean18@gmail.com" class="text-gray-400 hover:text-purple-400 transition-colors text-2xl">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:+261374130026" class="text-gray-400 hover:text-green-400 transition-colors text-2xl">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+                <div class="border-t border-gray-800 pt-8">
+                    <p class="text-gray-500">© 2025 Jean Damien NOMENJANAHARY. Tous droits réservés.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Typing animation
+        const typingText = document.getElementById('typingText');
+        const texts = [
+            'Développeur Full Stack',
+            'Expert en JavaScript',
+            'Architecte Web',
+            'Consultant Technique'
+        ];
+        let currentText = 0;
+        let currentChar = 0;
+        let isDeleting = false;
+
+        function typeText() {
+            const current = texts[currentText];
+            
+            if (isDeleting) {
+                typingText.textContent = current.substring(0, currentChar - 1);
+                currentChar--;
+            } else {
+                typingText.textContent = current.substring(0, currentChar + 1);
+                currentChar++;
+            }
+
+            let speed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && currentChar === current.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && currentChar === 0) {
+                isDeleting = false;
+                currentText = (currentText + 1) % texts.length;
+                speed = 500;
+            }
+
+            setTimeout(typeText, speed);
+        }
+
+        // Start typing animation
+        typeText();
+
+        // Scroll indicator
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height);
+            scrollIndicator.style.transform = `scaleX(${scrolled})`;
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        const contactForm = document.querySelector('form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show success message
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i>Message envoyé !';
+            submitBtn.classList.add('bg-green-500');
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.classList.remove('bg-green-500');
+                contactForm.reset();
+            }, 3000);
+        });
+
+        // Add active navigation highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-blue-400');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-blue-400');
+                }
+            });
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroSection = document.getElementById('home');
+            if (heroSection) {
+                heroSection.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Initialize skill bars animation when visible
+        const skillBars = document.querySelectorAll('.skill-bar');
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, { threshold: 0.5 });
+
+        skillBars.forEach(bar => {
+            bar.style.animationPlayState = 'paused';
+            skillObserver.observe(bar);
+        });
+    </script>
+</body>
+</html>
