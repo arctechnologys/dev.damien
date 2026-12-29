@@ -1,964 +1,290 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jean Damien NOMENJANAHARY | Développeur Full Stack</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            font-family: 'Poppins', sans-serif;
-        }
-        
-        .gradient-bg {
-            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
-        }
-        
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        
-        .card-hover:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
-        }
-        
-        .skill-bar {
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-            animation: skillLoad 2s ease-in-out;
-        }
-        
-        @keyframes skillLoad {
-            0% { width: 0%; }
-        }
-        
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease;
-        }
-        
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .typing-animation {
-            border-right: 2px solid #3b82f6;
-            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
-        }
-        
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-        }
-        
-        @keyframes blink-caret {
-            from, to { border-color: transparent }
-            50% { border-color: #3b82f6 }
-        }
-        
-        .project-overlay {
-            background: linear-gradient(45deg, rgba(59, 130, 246, 0.9), rgba(139, 92, 246, 0.9));
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .project-card:hover .project-overlay {
-            opacity: 1;
-        }
-        
-        .timeline-item {
-            position: relative;
-        }
-        
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -8px;
-            top: 0;
-            width: 16px;
-            height: 16px;
-            background: #3b82f6;
-            border-radius: 50%;
-            border: 4px solid #1a1a2e;
-        }
-        
-        .neon-glow {
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
-        }
-        
-        .scroll-indicator {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-            transform-origin: left;
-            transform: scaleX(0);
-            z-index: 9999;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Damien Nomenjanahary, développeur full stack freelance React et Next.js</title>
+  <meta name="description" content="Développeur full stack freelance à distance, 7 ans d'expérience : React, Next.js, TypeScript, Node.js, React Native et Laravel. Projets, missions et contact.">
+  <link rel="canonical" href="https://arctechnologys.github.io/dev.damien/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://arctechnologys.github.io/dev.damien/">
+  <meta property="og:title" content="Damien Nomenjanahary, développeur full stack freelance">
+  <meta property="og:description" content="Développeur full stack freelance à distance, 7 ans d'expérience : React, Next.js, TypeScript, Node.js, React Native et Laravel. Projets, missions et contact.">
+  <meta property="og:image" content="https://arctechnologys.github.io/dev.damien/assets/partage.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14213a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/script.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Jean Damien Nomenjanahary","jobTitle":"Développeur full stack freelance","url":"https://arctechnologys.github.io/dev.damien/","image":"https://arctechnologys.github.io/dev.damien/assets/damien.webp","address":{"@type":"PostalAddress","addressLocality":"Antananarivo","addressCountry":"MG"},"knowsAbout":["React","Next.js","TypeScript","Node.js","React Native","Laravel","Vue.js"],"sameAs":["https://www.linkedin.com/in/damien-nomenjanahary-13a996168/","https://github.com/arctechnologys"]}
+  </script>
 </head>
-<body class="bg-gray-900 text-white">
-    <div class="scroll-indicator" id="scrollIndicator"></div>
-    
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full bg-gray-900 bg-opacity-95 backdrop-blur-sm z-50 border-b border-gray-800">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <div class="text-2xl font-bold">
-                    <span class="text-blue-400">D</span>amien<span class="text-purple-400">.</span>
-                </div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#home" class="hover:text-blue-400 transition-colors duration-300">Accueil</a>
-                    <a href="#about" class="hover:text-blue-400 transition-colors duration-300">À propos</a>
-                    <a href="#skills" class="hover:text-blue-400 transition-colors duration-300">Compétences</a>
-                    <a href="#projects" class="hover:text-blue-400 transition-colors duration-300">Projets</a>
-                    <a href="#experience" class="hover:text-blue-400 transition-colors duration-300">Expérience</a>
-                    <a href="#contact" class="hover:text-blue-400 transition-colors duration-300">Contact</a>
-                </div>
-                <div class="md:hidden">
-                    <button id="mobileMenuBtn" class="text-white focus:outline-none">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <div id="mobileMenu" class="hidden md:hidden bg-gray-800 border-t border-gray-700">
-            <div class="px-6 py-4 space-y-4">
-                <a href="#home" class="block hover:text-blue-400 transition-colors duration-300">Accueil</a>
-                <a href="#about" class="block hover:text-blue-400 transition-colors duration-300">À propos</a>
-                <a href="#skills" class="block hover:text-blue-400 transition-colors duration-300">Compétences</a>
-                <a href="#projects" class="block hover:text-blue-400 transition-colors duration-300">Projets</a>
-                <a href="#experience" class="block hover:text-blue-400 transition-colors duration-300">Expérience</a>
-                <a href="#contact" class="block hover:text-blue-400 transition-colors duration-300">Contact</a>
-            </div>
-        </div>
-    </nav>
+<body>
+  <a class="evite" href="#contenu">Aller au contenu</a>
+  <header class="haut">
+    <div class="cadre">
+      <a class="nom" href="#accueil">Damien Nomenjanahary</a>
+      <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <a href="#produits">Projets</a>
+        <a href="#missions">Missions</a>
+        <a href="#services">Services</a>
+        <a href="#competences">Compétences</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen gradient-bg flex items-center justify-center relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10">
-            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500 rounded-full filter blur-3xl"></div>
-            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500 rounded-full filter blur-3xl"></div>
+  <main id="contenu">
+    <section class="accueil" id="accueil">
+      <div class="cadre">
+        <div>
+          <h1>Développeur full stack freelance</h1>
+          <p>Je m’appelle Damien et je travaille à distance depuis Antananarivo. Je développe des sites, des boutiques en ligne et des applications métier avec React, Next.js, Node.js et Laravel. J’ai 7 ans d’expérience.</p>
+          <div class="actions">
+            <a class="bouton" href="#contact">Parler de votre projet</a>
+            <a class="bouton clair" href="#produits">Voir mes projets</a>
+          </div>
         </div>
-        <div class="container mx-auto px-6 text-center relative z-10">
-            <div class="fade-in">
-                <h1 class="text-5xl md:text-7xl font-bold mb-6">
-                    Jean Damien <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">NOMENJANAHARY</span>
-                </h1>
-                <div class="text-2xl md:text-3xl mb-8 h-12">
-                    <span id="typingText" class="typing-animation overflow-hidden whitespace-nowrap inline-block"></span>
-                </div>
-                <p class="text-xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
-                    Développeur Full Stack passionné par l'innovation technologique, spécialisé dans la création d'applications web performantes et l'optimisation d'expériences utilisateur exceptionnelles.
-                </p>
-                <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
-                    <a href="#projects" class="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 px-8 py-4 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 neon-glow">
-                        <i class="fas fa-rocket mr-2"></i>Découvrir mes projets
-                    </a>
-                    <a href="#contact" class="border-2 border-blue-400 hover:bg-blue-400 hover:text-gray-900 px-8 py-4 rounded-full font-semibold transition-all duration-300">
-                        <i class="fas fa-envelope mr-2"></i>Me contacter
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <i class="fas fa-chevron-down text-2xl text-blue-400"></i>
-        </div>
+        <div class="portrait"><img src="assets/damien.webp" width="552" height="552" alt="Portrait de Damien Nomenjanahary"></div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-gray-800">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">
-                    À <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Propos</span>
-                </h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto rounded-full"></div>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="fade-in">
-                    <div class="w-80 h-80 mx-auto bg-gradient-to-br from-blue-400 to-purple-600 rounded-full p-1">
-                        <div class="w-full h-full bg-gray-800 rounded-full flex items-center justify-center">
-                            <i class="fas fa-user-tie text-8xl text-blue-400"></i>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="fade-in">
-                    <h3 class="text-3xl font-bold mb-6 text-blue-400">Développeur Full Stack Expérimenté</h3>
-                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
-                        Basé à <strong class="text-white">Antananarivo</strong>, je suis un développeur web passionné avec une solide expérience dans la conception, la refonte et la maintenance d'applications web complexes. Mon expertise couvre l'ensemble du stack technologique moderne.
-                    </p>
-                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
-                        Je me spécialise dans l'optimisation des performances, l'intégration de solutions techniques innovantes et la gestion de projets web de grande envergure. Mon approche combine créativité technique et rigueur méthodologique pour livrer des solutions robustes et efficaces.
-                    </p>
-                    
-                    <div class="grid grid-cols-2 gap-6">
-                        <div class="bg-gray-700 p-4 rounded-lg">
-                            <i class="fas fa-code text-2xl text-blue-400 mb-2"></i>
-                            <h4 class="font-bold text-white">5+ Années</h4>
-                            <p class="text-gray-300">d'expérience</p>
-                        </div>
-                        <div class="bg-gray-700 p-4 rounded-lg">
-                            <i class="fas fa-project-diagram text-2xl text-purple-400 mb-2"></i>
-                            <h4 class="font-bold text-white">50+ Projets</h4>
-                            <p class="text-gray-300">réalisés</p>
-                        </div>
-                    </div>
-                    
-                    <div class="mt-8">
-                        <h4 class="text-xl font-bold mb-4 text-white">Langues</h4>
-                        <div class="flex space-x-4">
-                            <span class="bg-blue-500 px-4 py-2 rounded-full">Français</span>
-                            <span class="bg-purple-500 px-4 py-2 rounded-full">Malagasy</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="produits" id="produits">
+      <div class="cadre">
+        <h2>Mes projets personnels</h2>
+        <p class="intro">Voryko et Nettivora sont en ligne, vous pouvez les consulter.</p>
+
+        <article class="produit">
+          <a class="vue" href="https://voryko.com" target="_blank" rel="noopener" aria-label="Ouvrir voryko.com dans un nouvel onglet"><img src="assets/voryko.webp" width="1280" height="800" alt="Page d’accueil de la boutique Voryko avec des fiches produits"></a>
+          <div>
+            <h3>Voryko</h3>
+            <p class="detail">Boutique en ligne avec un front Next.js et un back-office WooCommerce.</p>
+            <ul>
+              <li>Paiement PayPal avec recalcul des prix côté serveur</li>
+              <li>Commandes transmises au fournisseur par API, avec suivi des colis</li>
+              <li>Détection d’intrusion et sauvegardes de nuit automatisées</li>
+            </ul>
+            <p class="pile">Next.js 16, React 19, TypeScript, WooCommerce, Python, Docker</p>
+            <a class="lien" href="https://voryko.com" target="_blank" rel="noopener">Visiter voryko.com</a>
+          </div>
+        </article>
+
+        <article class="produit">
+          <a class="vue" href="https://nettivora.com/demo" target="_blank" rel="noopener" aria-label="Ouvrir la démonstration de Nettivora dans un nouvel onglet"><img src="assets/nettivora.webp" width="1280" height="800" loading="lazy" alt="Tableau de bord de démonstration de Nettivora avec planning et indicateurs"></a>
+          <div>
+            <h3>Nettivora</h3>
+            <p class="detail">SaaS de gestion pour les entreprises de propreté.</p>
+            <ul>
+              <li>Planning, interventions, devis, factures et rapprochement bancaire</li>
+              <li>Copie de terrain chiffrée, utilisable sans connexion</li>
+              <li>Double authentification et abonnements PayPal</li>
+            </ul>
+            <p class="pile">Node.js 24, Fastify, TypeScript, PostgreSQL 17, Vue.js, Docker</p>
+            <a class="lien" href="https://nettivora.com/demo" target="_blank" rel="noopener">Essayer la démonstration</a>
+          </div>
+        </article>
+
+        <div class="autres">
+          <div><h3>ScrapeArmor</h3><p>Plateforme SaaS de collecte de données web : API, crédits, back-office et moteur Playwright. Node.js, Prisma, PostgreSQL.</p></div>
+          <div><h3>Chat vidéo en temps réel</h3><p>Prototype de mise en relation entre deux personnes, avec file d’attente. Next.js, WebSocket, WebRTC.</p></div>
+          <div><h3>Site de services numériques</h3><p>Site institutionnel en Clean Architecture, avec formulaire protégé. Next.js, TypeScript strict, Zod.</p></div>
         </div>
+      </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 bg-gray-900">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">
-                    Mes <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Compétences</span>
-                </h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto rounded-full"></div>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Programming Languages -->
-                <div class="fade-in bg-gray-800 p-8 rounded-xl card-hover">
-                    <div class="text-center mb-6">
-                        <i class="fas fa-code text-4xl text-blue-400 mb-4"></i>
-                        <h3 class="text-2xl font-bold text-white">Langages</h3>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white">JavaScript</span>
-                                <span class="text-blue-400">95%</span>
-                            </div>
-                            <div class="bg-gray-700 rounded-full h-3">
-                                <div class="skill-bar h-3 rounded-full" style="width: 95%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white">PHP</span>
-                                <span class="text-blue-400">90%</span>
-                            </div>
-                            <div class="bg-gray-700 rounded-full h-3">
-                                <div class="skill-bar h-3 rounded-full" style="width: 90%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white">Python</span>
-                                <span class="text-blue-400">85%</span>
-                            </div>
-                            <div class="bg-gray-700 rounded-full h-3">
-                                <div class="skill-bar h-3 rounded-full" style="width: 85%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white">Java</span>
-                                <span class="text-blue-400">80%</span>
-                            </div>
-                            <div class="bg-gray-700 rounded-full h-3">
-                                <div class="skill-bar h-3 rounded-full" style="width: 80%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Frontend -->
-                <div class="fade-in bg-gray-800 p-8 rounded-xl card-hover">
-                    <div class="text-center mb-6">
-                        <i class="fas fa-palette text-4xl text-purple-400 mb-4"></i>
-                        <h3 class="text-2xl font-bold text-white">Frontend</h3>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white">React</span>
-                                <span class="text-purple-400">90%</span>
-                            </div>
-                            <div class="bg-gray-700 rounded-full h-3">
-                                <div class="skill-bar h-3 rounded-full" style="width: 90%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white">Vue.js</span>
-                                <span class="text-purple-400">88%</span>
-                            </div>
-                            <div class="bg-gray-700 rounded-full h-3">
-                                <div class="skill-bar h-3 rounded-full" style="width: 88%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white">HTML/CSS</span>
-                                <span class="text-purple-400">95%</span>
-                            </div>
-                            <div class="bg-gray-700 rounded-full h-3">
-                                <div class="skill-bar h-3 rounded-full" style="width: 95%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white">Bootstrap</span>
-                                <span class="text-purple-400">92%</span>
-                            </div>
-                            <div class="bg-gray-700 rounded-full h-3">
-                                <div class="skill-bar h-3 rounded-full" style="width: 92%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Backend & Database -->
-                <div class="fade-in bg-gray-800 p-8 rounded-xl card-hover">
-                    <div class="text-center mb-6">
-                        <i class="fas fa-server text-4xl text-green-400 mb-4"></i>
-                        <h3 class="text-2xl font-bold text-white">Backend</h3>
-                    </div>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white">Node.js</span>
-                                <span class="text-green-400">90%</span>
-                            </div>
-                            <div class="bg-gray-700 rounded-full h-3">
-                                <div class="skill-bar h-3 rounded-full" style="width: 90%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white">Laravel</span>
-                                <span class="text-green-400">88%</span>
-                            </div>
-                            <div class="bg-gray-700 rounded-full h-3">
-                                <div class="skill-bar h-3 rounded-full" style="width: 88%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white">Symfony</span>
-                                <span class="text-green-400">85%</span>
-                            </div>
-                            <div class="bg-gray-700 rounded-full h-3">
-                                <div class="skill-bar h-3 rounded-full" style="width: 85%"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-2">
-                                <span class="text-white">MongoDB</span>
-                                <span class="text-green-400">82%</span>
-                            </div>
-                            <div class="bg-gray-700 rounded-full h-3">
-                                <div class="skill-bar h-3 rounded-full" style="width: 82%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section id="missions">
+      <div class="cadre">
+        <h2>Missions réalisées</h2>
+        <p class="intro">Les clients ne sont pas nommés, par confidentialité. Je peux détailler chaque mission de vive voix.</p>
+        <div class="filtres" role="group" aria-label="Filtrer les missions">
+          <button type="button" data-type="tout" aria-pressed="true">Toutes</button>
+          <button type="button" data-type="metier" aria-pressed="false">Applications métier</button>
+          <button type="button" data-type="commerce" aria-pressed="false">E-commerce</button>
+          <button type="button" data-type="sites" aria-pressed="false">Sites web</button>
         </div>
+        <ul class="missions-liste">
+        <li class="mission" data-type="metier">
+          <div><h3>Application mobile pour commerçants</h3><time>2026</time></div>
+          <p>Tableau de bord, offres, stocks, prix, locations, rendez-vous, commandes et factures, développés d’après des maquettes Figma. Connexion par code SMS.</p>
+          <p>React Native, TypeScript, TanStack Query, Jest</p>
+        </li>
+        <li class="mission" data-type="metier">
+          <div><h3>Plateforme de gestion multi-boutiques</h3><time>2025 à 2026</time></div>
+          <p>API en Clean Architecture et back-office, en équipe : ventes, réservations, stocks, facturation, relevés PDF, déploiement continu.</p>
+          <p>Laravel 11, PostgreSQL, Vue.js 3, GitLab CI</p>
+        </li>
+        <li class="mission" data-type="commerce">
+          <div><h3>Deux boutiques en ligne de literie</h3><time>2026</time></div>
+          <p>Tunnel de commande, dates de livraison, modules sur mesure, performance d’affichage et plan de marquage, en équipe.</p>
+          <p>Magento 2, Hyvä, Alpine.js, Elasticsearch</p>
+        </li>
+        <li class="mission" data-type="metier">
+          <div><h3>Plateforme de recette automatisée</h3><time>2025 à 2026</time></div>
+          <p>Contrôle des sites en navigateur réel : régression visuelle, performance, sécurité. Le verdict pilote le pipeline de déploiement.</p>
+          <p>Python, Playwright, Docker, GitLab CI</p>
+        </li>
+        <li class="mission" data-type="metier">
+          <div><h3>Extranet de déploiement de fibre optique</h3><time>2025</time></div>
+          <p>Développeur principal : ordres de travaux, comptes rendus d’intervention, droits multi-profils, trois campagnes de recette client.</p>
+          <p>Laravel 12, Livewire 3, MySQL, Redis</p>
+        </li>
+        <li class="mission" data-type="metier">
+          <div><h3>Portail investisseurs immobiliers</h3><time>2025</time></div>
+          <p>Lots, programmes, documents et messagerie, reliés à la GED et aux API métier. Connexion unique par Azure AD.</p>
+          <p>Laravel, Inertia.js, Vue.js 3, SAML2</p>
+        </li>
+        <li class="mission" data-type="metier">
+          <div><h3>Gestion des animations en résidences seniors</h3><time>2025 à 2026</time></div>
+          <p>Séries récurrentes, inscriptions, plannings des prestataires sans chevauchement, livret imprimable.</p>
+          <p>Laravel, Splade, Vue.js 3, Azure</p>
+        </li>
+        <li class="mission" data-type="metier">
+          <div><h3>Chiffrage et calcul technique</h3><time>2025 à 2026</time></div>
+          <p>Moteur de calcul de renforts carbone, croquis SVG et PDF, archivage des devis, connecteur Odoo, version allemande.</p>
+          <p>Laravel 10, Vue.js 3, Odoo, PHPUnit</p>
+        </li>
+        <li class="mission" data-type="sites">
+          <div><h3>Refontes WordPress</h3><time>2024 à 2025</time></div>
+          <p>Thèmes responsive sur mesure, migration des extensions, sécurité. Un site chargé 40 % plus vite après refonte.</p>
+          <p>WordPress, PHP, MySQL</p>
+        </li>
+        <li class="mission" data-type="commerce">
+          <div><h3>Migration de 21 sites PrestaShop</h3><time>2021 à 2024</time></div>
+          <p>Changement d’hébergement, passage de la version 1.6 à la 1.7.8.8, nouveaux moyens de paiement.</p>
+          <p>PrestaShop, PHP, MySQL</p>
+        </li>
+        <li class="mission" data-type="commerce">
+          <div><h3>E-commerce headless</h3><time>2021 à 2024</time></div>
+          <p>API GraphQL sur Magento, optimisation et correction en production.</p>
+          <p>Magento, GraphQL</p>
+        </li>
+        <li class="mission" data-type="metier">
+          <div><h3>SaaS hygiène, sécurité, environnement</h3><time>2021 à 2024</time></div>
+          <p>Back-end, refonte des interfaces et chiffrage des sprints.</p>
+          <p>Laravel, Vue.js</p>
+        </li>
+        <li class="mission" data-type="metier">
+          <div><h3>Location de véhicules</h3><time>2021 à 2024</time></div>
+          <p>Analyse des besoins, interface de gestion et services associés.</p>
+          <p>React, Symfony</p>
+        </li>
+        <li class="mission" data-type="metier">
+          <div><h3>Plateforme audiovisuelle</h3><time>2021 à 2024</time></div>
+          <p>Encodage, vérification et livraison de contenus.</p>
+          <p>Symfony, Twig</p>
+        </li>
+        <li class="mission" data-type="metier">
+          <div><h3>RH événementielle</h3><time>2019 à 2021</time></div>
+          <p>Horaires, facturation automatisée et échanges en temps réel.</p>
+          <p>Node.js, WebSocket, AWS</p>
+        </li>
+        <li class="mission" data-type="commerce">
+          <div><h3>E-commerce multi-boutiques</h3><time>2019 à 2021</time></div>
+          <p>Back-office et microservices.</p>
+          <p>React, Node.js, Express</p>
+        </li>
+        <li class="mission" data-type="metier">
+          <div><h3>Rendez-vous médicaux</h3><time>2019 à 2021</time></div>
+          <p>Calendrier et notifications push.</p>
+          <p>Vue.js, Quasar</p>
+        </li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 bg-gray-800">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">
-                    Mes <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Projets</span>
-                </h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto rounded-full"></div>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Project 1: E-commerce Platform -->
-                <div class="fade-in project-card relative bg-gray-900 rounded-xl overflow-hidden card-hover">
-                    <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
-                        <i class="fas fa-shopping-cart text-6xl text-white"></i>
-                    </div>
-                    <div class="project-overlay absolute inset-0 flex items-center justify-center">
-                        <div class="text-center text-white p-6">
-                            <h4 class="text-xl font-bold mb-2">Plateforme E-commerce</h4>
-                            <p class="mb-4">Solution complète avec gestion des stocks et paiements</p>
-                            <div class="flex justify-center space-x-2">
-                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Magento</span>
-                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">React</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-3">Plateforme E-commerce Avancée</h3>
-                        <p class="text-gray-300 mb-4">
-                            Développement d'une solution e-commerce robuste avec migration multi-sites, intégration de méthodes de paiement sécurisées et optimisation des performances. Architecture headless avec GraphQL pour une expérience utilisateur exceptionnelle.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">Magento</span>
-                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm">PrestaShop</span>
-                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">GraphQL</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2: SaaS Management Platform -->
-                <div class="fade-in project-card relative bg-gray-900 rounded-xl overflow-hidden card-hover">
-                    <div class="h-48 bg-gradient-to-br from-green-500 to-blue-600 flex items-center justify-center">
-                        <i class="fas fa-project-diagram text-6xl text-white"></i>
-                    </div>
-                    <div class="project-overlay absolute inset-0 flex items-center justify-center">
-                        <div class="text-center text-white p-6">
-                            <h4 class="text-xl font-bold mb-2">Plateforme SaaS</h4>
-                            <p class="mb-4">Gestion de projets HSE avec architecture modulaire</p>
-                            <div class="flex justify-center space-x-2">
-                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Laravel</span>
-                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Vue.js</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-3">Plateforme SaaS de Gestion</h3>
-                        <p class="text-gray-300 mb-4">
-                            Conception et développement d'une plateforme SaaS complète pour la gestion de projets HSE. Architecture scalable avec interfaces utilisateur modernes, système de notifications en temps réel et tableau de bord analytique avancé.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">Laravel</span>
-                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">Vue.js</span>
-                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">MongoDB</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3: Staff Management Platform -->
-                <div class="fade-in project-card relative bg-gray-900 rounded-xl overflow-hidden card-hover">
-                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
-                        <i class="fas fa-users text-6xl text-white"></i>
-                    </div>
-                    <div class="project-overlay absolute inset-0 flex items-center justify-center">
-                        <div class="text-center text-white p-6">
-                            <h4 class="text-xl font-bold mb-2">Plateforme RH</h4>
-                            <p class="mb-4">Gestion complète des ressources humaines</p>
-                            <div class="flex justify-center space-x-2">
-                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Node.js</span>
-                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">React</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-3">Plateforme de Gestion RH</h3>
-                        <p class="text-gray-300 mb-4">
-                            Application web complète pour la gestion du personnel événementiel incluant recrutement, planification des horaires, facturation automatisée et communication temps réel via WebSocket. Interface intuitive pour optimiser la gestion des équipes.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">Node.js</span>
-                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">React</span>
-                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm">WebSocket</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4: Medical Appointment System -->
-                <div class="fade-in project-card relative bg-gray-900 rounded-xl overflow-hidden card-hover">
-                    <div class="h-48 bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center">
-                        <i class="fas fa-calendar-medical text-6xl text-white"></i>
-                    </div>
-                    <div class="project-overlay absolute inset-0 flex items-center justify-center">
-                        <div class="text-center text-white p-6">
-                            <h4 class="text-xl font-bold mb-2">Système Médical</h4>
-                            <p class="mb-4">Gestion de rendez-vous avec notifications</p>
-                            <div class="flex justify-center space-x-2">
-                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Symfony</span>
-                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Vue.js</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-3">Système de Rendez-vous Médical</h3>
-                        <p class="text-gray-300 mb-4">
-                            Application dédiée à la gestion des rendez-vous pour orthophonistes avec système de planification avancé, notifications push en temps réel, et interface patient/praticien. Intégration d'un calendrier interactif avec gestion des disponibilités.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">Symfony</span>
-                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">Vue.js</span>
-                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm">Quasar</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 5: Vehicle Rental System -->
-                <div class="fade-in project-card relative bg-gray-900 rounded-xl overflow-hidden card-hover">
-                    <div class="h-48 bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
-                        <i class="fas fa-car text-6xl text-white"></i>
-                    </div>
-                    <div class="project-overlay absolute inset-0 flex items-center justify-center">
-                        <div class="text-center text-white p-6">
-                            <h4 class="text-xl font-bold mb-2">Location de Véhicules</h4>
-                            <p class="mb-4">Système de gestion locative complet</p>
-                            <div class="flex justify-center space-x-2">
-                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Symfony</span>
-                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">React</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-3">Système de Location de Véhicules</h3>
-                        <p class="text-gray-300 mb-4">
-                            Plateforme complète de gestion locative avec réservation en ligne, suivi des véhicules, gestion des contrats et facturation automatisée. Interface administrateur avancée avec analytics et reporting détaillé des performances.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">Symfony</span>
-                            <span class="bg-cyan-500 text-white px-3 py-1 rounded-full text-sm">React</span>
-                            <span class="bg-gray-500 text-white px-3 py-1 rounded-full text-sm">MySQL</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 6: Content Management Platform -->
-                <div class="fade-in project-card relative bg-gray-900 rounded-xl overflow-hidden card-hover">
-                    <div class="h-48 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-                        <i class="fas fa-video text-6xl text-white"></i>
-                    </div>
-                    <div class="project-overlay absolute inset-0 flex items-center justify-center">
-                        <div class="text-center text-white p-6">
-                            <h4 class="text-xl font-bold mb-2">Plateforme Audiovisuelle</h4>
-                            <p class="mb-4">Encodage et livraison de contenu sur mesure</p>
-                            <div class="flex justify-center space-x-2">
-                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Symfony</span>
-                                <span class="bg-white bg-opacity-20 px-2 py-1 rounded text-sm">Twig</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-3">Plateforme Technologique Audiovisuelle</h3>
-                        <p class="text-gray-300 mb-4">
-                            Développement d'une plateforme sur mesure pour l'encodage, la vérification et la livraison de contenu audiovisuel. Architecture flexible s'adaptant rapidement aux spécifications techniques avec pipeline de traitement automatisé.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">Symfony</span>
-                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">Twig</span>
-                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm">Jenkins</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="services" id="services">
+      <div class="cadre">
+        <h2>Services</h2>
+        <dl>
+          <div><dt>Créer une application</dt><dd>Boutique, SaaS, application mobile ou outil interne, du cadrage du besoin à la mise en production.</dd></div>
+          <div><dt>Reprendre un projet existant</dt><dd>Correction de bugs, montée de version, reprise de code ancien, ajout de tests.</dd></div>
+          <div><dt>Connecter et automatiser</dt><dd>Paiement, API tierces, connexion unique, webhooks et tâches qui remplacent la saisie manuelle.</dd></div>
+          <div><dt>Accélérer et sécuriser</dt><dd>Temps de chargement, SEO technique, droits d’accès, sauvegardes et surveillance.</dd></div>
+        </dl>
+      </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="py-20 bg-gray-900">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">
-                    Mon <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Parcours</span>
-                </h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto rounded-full"></div>
-            </div>
-            
-            <div class="max-w-4xl mx-auto">
-                <div class="relative">
-                    <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-400 to-purple-600"></div>
-                    
-                    <!-- Experience 1 -->
-                    <div class="fade-in timeline-item pl-12 pb-12">
-                        <div class="bg-gray-800 p-8 rounded-xl card-hover">
-                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                                <h3 class="text-2xl font-bold text-white">Consultant Développeur Web</h3>
-                                <span class="text-blue-400 font-semibold">2024</span>
-                            </div>
-                            <p class="text-gray-300 mb-4 leading-relaxed">
-                                Mission de conseil et développement pour diverses entreprises internationales. Spécialisation dans la refonte et maintenance de sites WordPress haute performance, optimisation SEO avancée et intégration de solutions techniques innovantes.
-                            </p>
-                            <div class="grid md:grid-cols-2 gap-4 mb-4">
-                                <div>
-                                    <h4 class="font-bold text-blue-400 mb-2">Réalisations clés :</h4>
-                                    <ul class="text-gray-300 space-y-1">
-                                        <li>• Optimisation performances (+60% vitesse)</li>
-                                        <li>• Refonte designs responsives</li>
-                                        <li>• Sécurisation et maintenance</li>
-                                        <li>• Amélioration SEO et UX</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-purple-400 mb-2">Technologies :</h4>
-                                    <div class="flex flex-wrap gap-2">
-                                        <span class="bg-blue-500 px-3 py-1 rounded-full text-sm">WordPress</span>
-                                        <span class="bg-purple-500 px-3 py-1 rounded-full text-sm">PHP</span>
-                                        <span class="bg-green-500 px-3 py-1 rounded-full text-sm">MySQL</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Experience 2 -->
-                    <div class="fade-in timeline-item pl-12 pb-12">
-                        <div class="bg-gray-800 p-8 rounded-xl card-hover">
-                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                                <h3 class="text-2xl font-bold text-white">Développeur Full Stack Senior</h3>
-                                <span class="text-blue-400 font-semibold">2021 - 2024</span>
-                            </div>
-                            <p class="text-gray-300 mb-4 leading-relaxed">
-                                Développement d'applications web complexes et de plateformes e-commerce haute performance. Leadership technique sur des projets multi-clients avec architecture moderne et méthodologies agiles.
-                            </p>
-                            <div class="grid md:grid-cols-2 gap-4 mb-4">
-                                <div>
-                                    <h4 class="font-bold text-blue-400 mb-2">Projets majeurs :</h4>
-                                    <ul class="text-gray-300 space-y-1">
-                                        <li>• Migration 21+ sites e-commerce</li>
-                                        <li>• Développement SaaS modulaire</li>
-                                        <li>• Architecture headless avec GraphQL</li>
-                                        <li>• Support client et debugging avancé</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-purple-400 mb-2">Stack technique :</h4>
-                                    <div class="flex flex-wrap gap-2">
-                                        <span class="bg-red-500 px-3 py-1 rounded-full text-sm">Laravel</span>
-                                        <span class="bg-blue-500 px-3 py-1 rounded-full text-sm">Symfony</span>
-                                        <span class="bg-green-500 px-3 py-1 rounded-full text-sm">Vue.js</span>
-                                        <span class="bg-purple-500 px-3 py-1 rounded-full text-sm">React</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Experience 3 -->
-                    <div class="fade-in timeline-item pl-12">
-                        <div class="bg-gray-800 p-8 rounded-xl card-hover">
-                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                                <h3 class="text-2xl font-bold text-white">Développeur Full Stack</h3>
-                                <span class="text-blue-400 font-semibold">2019 - 2021</span>
-                            </div>
-                            <p class="text-gray-300 mb-4 leading-relaxed">
-                                Création d'applications web innovantes avec focus sur l'expérience utilisateur et les performances. Développement de solutions sur mesure pour divers secteurs d'activité avec technologies de pointe.
-                            </p>
-                            <div class="grid md:grid-cols-2 gap-4 mb-4">
-                                <div>
-                                    <h4 class="font-bold text-blue-400 mb-2">Innovations :</h4>
-                                    <ul class="text-gray-300 space-y-1">
-                                        <li>• Plateforme RH avec WebSocket</li>
-                                        <li>• Système médical temps réel</li>
-                                        <li>• Architecture micro-services</li>
-                                        <li>• Notifications push avancées</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-purple-400 mb-2">Expertise :</h4>
-                                    <div class="flex flex-wrap gap-2">
-                                        <span class="bg-green-500 px-3 py-1 rounded-full text-sm">Node.js</span>
-                                        <span class="bg-blue-500 px-3 py-1 rounded-full text-sm">MongoDB</span>
-                                        <span class="bg-red-500 px-3 py-1 rounded-full text-sm">Express.js</span>
-                                        <span class="bg-purple-500 px-3 py-1 rounded-full text-sm">WebSocket</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="competences">
+      <div class="cadre">
+        <h2>Compétences</h2>
+        <table class="tableau"><tbody>
+          <tr><th scope="row">Front-end et mobile</th><td>React 19, Next.js 16, TypeScript, React Native, Vue.js 3, Inertia.js, Tailwind CSS, Vite</td></tr>
+          <tr><th scope="row">Back-end JavaScript</th><td>Node.js, Fastify, Express, Prisma, API REST, WebSocket, WebRTC</td></tr>
+          <tr><th scope="row">Back-end PHP</th><td>PHP 8, Laravel, Symfony, Livewire, Filament</td></tr>
+          <tr><th scope="row">Données</th><td>PostgreSQL, MySQL, Redis, MongoDB, Elasticsearch</td></tr>
+          <tr><th scope="row">IA et automatisation</th><td>Développement assisté par IA avec relecture du code produit, Python, Playwright, webhooks, tâches planifiées</td></tr>
+          <tr><th scope="row">E-commerce et CMS</th><td>Magento 2 et Hyvä, WooCommerce, PrestaShop, Drupal Commerce, WordPress</td></tr>
+          <tr><th scope="row">DevOps et qualité</th><td>Docker, GitLab CI, Linux, Caddy, Sentry, Jest, PHPUnit</td></tr>
+          <tr><th scope="row">Sécurité et intégrations</th><td>SSO SAML2 et Azure AD, double authentification, JWT, PayPal, Odoo, Brevo, RGPD</td></tr>
+        </tbody></table>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-gray-800">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">
-                    Me <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Contacter</span>
-                </h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-600 mx-auto rounded-full"></div>
-                <p class="text-xl text-gray-300 mt-6 max-w-2xl mx-auto">
-                    Prêt à collaborer sur votre prochain projet ? Discutons de vos besoins et créons quelque chose d'exceptionnel ensemble.
-                </p>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-                <!-- Contact Info -->
-                <div class="fade-in">
-                    <h3 class="text-3xl font-bold mb-8 text-white">Restons en contact</h3>
-                    
-                    <div class="space-y-6">
-                        <div class="flex items-center space-x-4 p-6 bg-gray-900 rounded-xl card-hover">
-                            <div class="bg-blue-500 p-4 rounded-full">
-                                <i class="fas fa-phone text-white text-xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white">Téléphone</h4>
-                                <p class="text-gray-300">+261374130026</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-center space-x-4 p-6 bg-gray-900 rounded-xl card-hover">
-                            <div class="bg-purple-500 p-4 rounded-full">
-                                <i class="fas fa-envelope text-white text-xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white">Email</h4>
-                                <p class="text-gray-300">damienjean18@gmail.com</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-center space-x-4 p-6 bg-gray-900 rounded-xl card-hover">
-                            <div class="bg-green-500 p-4 rounded-full">
-                                <i class="fas fa-map-marker-alt text-white text-xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white">Localisation</h4>
-                                <p class="text-gray-300">Antananarivo, Madagascar</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-center space-x-4 p-6 bg-gray-900 rounded-xl card-hover">
-                            <div class="bg-blue-600 p-4 rounded-full">
-                                <i class="fab fa-linkedin text-white text-xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white">LinkedIn</h4>
-                                <a href="https://www.linkedin.com/in/damien-nomenjanahary-13a996168/" class="text-blue-400 hover:text-blue-300 transition-colors">
-                                    damien-nomenjanahary
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="mt-8 p-6 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl">
-                        <h4 class="font-bold text-white mb-2">Disponibilité</h4>
-                        <p class="text-white">Ouvert aux nouvelles opportunités et projets freelance</p>
-                    </div>
-                </div>
-                
-                <!-- Contact Form -->
-                <div class="fade-in">
-                    <form class="bg-gray-900 p-8 rounded-xl">
-                        <h3 class="text-2xl font-bold mb-6 text-white">Envoyez-moi un message</h3>
-                        
-                        <div class="grid md:grid-cols-2 gap-6 mb-6">
-                            <div>
-                                <label class="block text-gray-300 mb-2">Nom</label>
-                                <input type="text" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-blue-400 focus:outline-none transition-colors" placeholder="Votre nom">
-                            </div>
-                            <div>
-                                <label class="block text-gray-300 mb-2">Email</label>
-                                <input type="email" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-blue-400 focus:outline-none transition-colors" placeholder="votre@email.com">
-                            </div>
-                        </div>
-                        
-                        <div class="mb-6">
-                            <label class="block text-gray-300 mb-2">Sujet</label>
-                            <input type="text" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-blue-400 focus:outline-none transition-colors" placeholder="Sujet de votre message">
-                        </div>
-                        
-                        <div class="mb-6">
-                            <label class="block text-gray-300 mb-2">Message</label>
-                            <textarea rows="6" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-blue-400 focus:outline-none transition-colors resize-none" placeholder="Décrivez votre projet ou vos besoins..."></textarea>
-                        </div>
-                        
-                        <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 neon-glow">
-                            <i class="fas fa-paper-plane mr-2"></i>Envoyer le message
-                        </button>
-                    </form>
-                </div>
-            </div>
+    <section class="parcours" id="parcours">
+      <div class="cadre deux">
+        <div>
+          <h2>Parcours</h2>
+          <ol class="etapes">
+            <li><time>2025 à aujourd’hui</time><h3>Développeur full stack</h3><p>Applications métier, mobile et e-commerce. React, Next.js, Laravel, Vue.js.</p></li>
+            <li><time>2024 à 2025</time><h3>Développeur web senior</h3><p>Refontes WordPress, performance, reprise de code ancien.</p></li>
+            <li><time>2021 à 2024</time><h3>Développeur full stack</h3><p>Plateformes web et e-commerce. Laravel, Symfony, React, PrestaShop, Magento.</p></li>
+            <li><time>2019 à 2021</time><h3>Développeur full stack</h3><p>Applications temps réel et back-offices. Node.js, React, Vue.js.</p></li>
+          </ol>
         </div>
+        <div class="fiche">
+          <h3>Formation</h3>
+          <ul>
+            <li>Diplôme d’ingénieur en informatique<span>ASJA Antsirabe</span></li>
+            <li>Licence professionnelle en informatique<span>ASJA Antsirabe</span></li>
+            <li>Certification WordPress<span>ESTI Antanimena</span></li>
+          </ul>
+          <h3>Langues</h3>
+          <ul>
+            <li>Français<span>Courant</span></li>
+            <li>Malgache<span>Langue maternelle</span></li>
+            <li>Anglais<span>Technique</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 border-t border-gray-800 py-12">
-        <div class="container mx-auto px-6">
-            <div class="text-center">
-                <div class="text-3xl font-bold mb-4">
-                    <span class="text-blue-400">D</span>amien<span class="text-purple-400">.</span>
-                </div>
-                <p class="text-gray-400 mb-6">Développeur Full Stack | Créateur de solutions web innovantes</p>
-                <div class="flex justify-center space-x-6 mb-8">
-                    <a href="https://www.linkedin.com/in/damien-nomenjanahary-13a996168/" class="text-gray-400 hover:text-blue-400 transition-colors text-2xl">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="mailto:damienjean18@gmail.com" class="text-gray-400 hover:text-purple-400 transition-colors text-2xl">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="tel:+261374130026" class="text-gray-400 hover:text-green-400 transition-colors text-2xl">
-                        <i class="fas fa-phone"></i>
-                    </a>
-                </div>
-                <div class="border-t border-gray-800 pt-8">
-                    <p class="text-gray-500">© 2025 Jean Damien NOMENJANAHARY. Tous droits réservés.</p>
-                </div>
-            </div>
+    <section class="contact" id="contact">
+      <div class="cadre deux">
+        <div>
+          <h2>Parlons de votre projet</h2>
+          <p class="intro">Décrivez votre besoin en quelques lignes. Je suis disponible à distance, pour une mission ponctuelle ou au long cours.</p>
+          <ul class="coordonnees">
+            <li><span>E-mail</span><a href="mailto:nomenjanaharydamien20@gmail.com">nomenjanaharydamien20@gmail.com</a></li>
+            <li><span>Téléphone</span><a href="tel:+261374130026">+261 37 41 300 26</a></li>
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/damien-nomenjanahary-13a996168/" target="_blank" rel="noopener">damien-nomenjanahary</a></li>
+            <li><span>GitHub</span><a href="https://github.com/arctechnologys" target="_blank" rel="noopener">arctechnologys</a></li>
+            <li><span>Lieu</span>Antananarivo, Madagascar (UTC+3)</li>
+          </ul>
         </div>
-    </footer>
+        <form id="formulaire" novalidate action="mailto:nomenjanaharydamien20@gmail.com" method="post" enctype="text/plain">
+          <div class="paire">
+            <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" maxlength="100" required aria-describedby="erreur-nom"><p class="erreur" id="erreur-nom"></p></div>
+            <div class="champ"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required aria-describedby="erreur-email"><p class="erreur" id="erreur-email"></p></div>
+          </div>
+          <div class="champ"><label for="besoin">Votre besoin</label>
+            <select id="besoin" name="besoin"><option>Créer une application</option><option>Reprendre un projet existant</option><option>Connecter ou automatiser</option><option>Accélérer ou sécuriser</option><option>Autre demande</option></select></div>
+          <div class="champ"><label for="message">Message</label><textarea id="message" name="message" maxlength="3000" required aria-describedby="erreur-message"></textarea><p class="erreur" id="erreur-message"></p></div>
+          <div class="piege" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" aria-label="Ne pas cocher"></div>
+          <button class="bouton" type="submit">Envoyer le message</button>
+          <div class="etat" role="status" aria-live="polite"></div>
+          <p class="note">Vos coordonnées servent uniquement à vous répondre.<span class="note-service" hidden> Le message est acheminé par le service Web3Forms.</span></p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-    <script>
-        // Smooth scroll for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Typing animation
-        const typingText = document.getElementById('typingText');
-        const texts = [
-            'Développeur Full Stack',
-            'Expert en JavaScript',
-            'Architecte Web',
-            'Consultant Technique'
-        ];
-        let currentText = 0;
-        let currentChar = 0;
-        let isDeleting = false;
-
-        function typeText() {
-            const current = texts[currentText];
-            
-            if (isDeleting) {
-                typingText.textContent = current.substring(0, currentChar - 1);
-                currentChar--;
-            } else {
-                typingText.textContent = current.substring(0, currentChar + 1);
-                currentChar++;
-            }
-
-            let speed = isDeleting ? 50 : 100;
-
-            if (!isDeleting && currentChar === current.length) {
-                speed = 2000;
-                isDeleting = true;
-            } else if (isDeleting && currentChar === 0) {
-                isDeleting = false;
-                currentText = (currentText + 1) % texts.length;
-                speed = 500;
-            }
-
-            setTimeout(typeText, speed);
-        }
-
-        // Start typing animation
-        typeText();
-
-        // Scroll indicator
-        const scrollIndicator = document.getElementById('scrollIndicator');
-        
-        window.addEventListener('scroll', () => {
-            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height);
-            scrollIndicator.style.transform = `scaleX(${scrolled})`;
-        });
-
-        // Intersection Observer for fade-in animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        // Observe all fade-in elements
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Form submission
-        const contactForm = document.querySelector('form');
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            // Show success message
-            const submitBtn = contactForm.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fas fa-check mr-2"></i>Message envoyé !';
-            submitBtn.classList.add('bg-green-500');
-            
-            setTimeout(() => {
-                submitBtn.innerHTML = originalText;
-                submitBtn.classList.remove('bg-green-500');
-                contactForm.reset();
-            }, 3000);
-        });
-
-        // Add active navigation highlighting
-        window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('nav a[href^="#"]');
-            
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= (sectionTop - 200)) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('text-blue-400');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('text-blue-400');
-                }
-            });
-        });
-
-        // Add parallax effect to hero section
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const heroSection = document.getElementById('home');
-            if (heroSection) {
-                heroSection.style.transform = `translateY(${scrolled * 0.5}px)`;
-            }
-        });
-
-        // Initialize skill bars animation when visible
-        const skillBars = document.querySelectorAll('.skill-bar');
-        const skillObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animationPlayState = 'running';
-                }
-            });
-        }, { threshold: 0.5 });
-
-        skillBars.forEach(bar => {
-            bar.style.animationPlayState = 'paused';
-            skillObserver.observe(bar);
-        });
-    </script>
+  <footer class="bas">
+    <div class="cadre"><span>© <span id="annee">2026</span> Jean Damien Nomenjanahary</span><a href="#accueil">Haut de page</a></div>
+  </footer>
 </body>
 </html>
