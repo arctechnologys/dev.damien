@@ -1,7 +1,7 @@
 // Clé publique Web3Forms (https://web3forms.com) : elle fait arriver les messages
-// du formulaire dans la boîte e-mail. Tant qu'elle est vide, le formulaire ouvre
+// du formulaire dans la boîte e-mail. Si elle est vide, le formulaire ouvre
 // la messagerie du visiteur avec le message déjà rempli.
-const CLE_WEB3FORMS = "";
+const CLE_WEB3FORMS = "298a1380-a772-432d-bcbd-941259cedc6c";
 const EMAIL = "nomenjanaharydamien20@gmail.com";
 
 document.documentElement.classList.add("js");
